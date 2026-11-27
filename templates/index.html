@@ -1,0 +1,399 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NAVIGO | Smart Hospital Navigation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">✚</span>
+        NAVIGO
+    </div>
+
+    <nav>
+        <a href="#home" data-i18n="home">Home</a>
+        <a href="#departments" data-i18n="departments">Departments</a>
+        <a href="#navigation" data-i18n="navigation">Navigation</a>
+        <a href="#about" data-i18n="about">About</a>
+    </nav>
+
+    <div class="language-selector">
+        <span>🌐</span>
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+        </select>
+    </div>
+
+    <a href="#navigation" class="nav-button" data-i18n="findWay">
+        Find Your Way
+    </a>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag" data-i18n="heroTag">
+            SMART HOSPITAL NAVIGATION
+        </span>
+
+        <h1>
+            <span data-i18n="heroHeading">
+                Every Step Towards Better Care.
+            </span>
+        </h1>
+
+        <p data-i18n="heroDescription">
+            Navigate Aarogya Multispeciality Hospital easily.
+            Find departments, facilities and the shortest route
+            to your destination.
+        </p>
+
+        <a href="#navigation"
+           class="primary-button"
+           data-i18n="startNavigation">
+            Start Navigation →
+        </a>
+
+        <div class="hero-info">
+
+            <div>
+                <strong>4</strong>
+                <small data-i18n="hospitalFloors">Hospital Floors</small>
+            </div>
+
+            <div>
+                <strong>20+</strong>
+                <small data-i18n="facilities">Facilities</small>
+            </div>
+
+            <div>
+                <strong>24/7</strong>
+                <small data-i18n="emergencyCare">Emergency Care</small>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="medical-card">
+            <div class="medical-icon">✚</div>
+
+            <h2 data-i18n="yourHospital">Your Hospital</h2>
+
+            <p>Aarogya Multispeciality Hospital</p>
+
+            <div class="status" data-i18n="systemOnline">
+                ● Navigation System Online
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- QUICK ACCESS -->
+<section class="quick-access">
+
+    <h2 data-i18n="quickTitle">
+        Where do you want to go?
+    </h2>
+
+    <p data-i18n="quickDescription">
+        Choose your destination to get started.
+    </p>
+
+    <div class="quick-grid">
+
+        <a href="#navigation" class="quick-card">
+            <span>🏥</span>
+            <h3 data-i18n="quickDepartments">Departments</h3>
+            <p data-i18n="quickDepartmentsDesc">
+                Find medical departments
+            </p>
+        </a>
+
+        <a href="#navigation" class="quick-card">
+            <span>🚨</span>
+            <h3 data-i18n="quickEmergency">Emergency</h3>
+            <p data-i18n="quickEmergencyDesc">
+                Locate emergency services
+            </p>
+        </a>
+
+        <a href="#navigation" class="quick-card">
+            <span>💊</span>
+            <h3 data-i18n="quickPharmacy">Pharmacy</h3>
+            <p data-i18n="quickPharmacyDesc">
+                Find the pharmacy
+            </p>
+        </a>
+
+        <a href="#navigation" class="quick-card">
+            <span>🧪</span>
+            <h3 data-i18n="quickLab">Laboratory</h3>
+            <p data-i18n="quickLabDesc">
+                Locate diagnostic facilities
+            </p>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- NAVIGATION SECTION -->
+<section class="navigation-section" id="navigation">
+
+    <div class="section-heading">
+
+        <span class="tag" data-i18n="personalGuide">
+            YOUR PERSONAL GUIDE
+        </span>
+
+        <h2 data-i18n="findDestination">
+            Find Your Destination
+        </h2>
+
+        <p data-i18n="navigationDescription">
+            Choose your current location and destination.
+        </p>
+
+    </div>
+
+    <div class="navigation-box">
+
+        <div class="form-group">
+
+            <label for="start" data-i18n="startingLocation">
+                Starting Location
+            </label>
+
+            <select id="start">
+                <option value="entrance" data-i18n="mainEntrance">
+                    Main Entrance
+                </option>
+                <option value="reception" data-i18n="mainReception">
+                    Main Reception
+                </option>
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="destination" data-i18n="chooseDestination">
+                Choose Destination
+            </label>
+
+            <select id="destination">
+                <option value="" data-i18n="selectDepartment">
+                    Select a department
+                </option>
+            </select>
+
+        </div>
+
+        <button id="findRoute"
+                class="primary-button"
+                data-i18n="find">
+            Find Shortest Route →
+        </button>
+
+        <div id="routeResult" class="route-result">
+            Your navigation instructions will appear here.
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INTERACTIVE FLOOR MAP -->
+<section class="map-section" id="floor-map">
+
+    <div class="section-heading">
+        <span class="tag" data-i18n="visualWayfinding">
+            VISUAL WAYFINDING
+        </span>
+
+        <h2 data-i18n="mapHeading">
+            Explore Your Hospital Map
+        </h2>
+
+        <p data-i18n="mapDescription">
+            View hospital floors and follow your selected navigation route.
+        </p>
+    </div>
+
+    <div class="map-container">
+
+        <div class="map-toolbar">
+            <div>
+                <h3 id="mapToolbarTitle" data-i18n="floorPlan">
+                    Hospital Navigation Map
+                </h3>
+
+                <p id="currentFloorName" data-i18n="currentFloor">
+                    Ground Floor
+                </p>
+            </div>
+
+            <div class="floor-buttons">
+                <button class="floor-btn active"
+                        data-floor="G"
+                        data-i18n="ground">Ground</button>
+
+                <button class="floor-btn"
+                        data-floor="F1"
+                        data-i18n="floor1">Floor 1</button>
+
+                <button class="floor-btn"
+                        data-floor="F2"
+                        data-i18n="floor2">Floor 2</button>
+
+                <button class="floor-btn"
+                        data-floor="F3"
+                        data-i18n="floor3">Floor 3</button>
+            </div>
+        </div>
+
+        <div class="map-legend">
+            <span data-i18n="selectedRoute">🔵 Selected Route</span>
+            <span data-i18n="yourLocation">🟢 Your Location</span>
+            <span data-i18n="mapDepartments">🟠 Departments</span>
+            <span data-i18n="mapLift">🟣 Lift</span>
+        </div>
+
+        <div class="map-controls">
+            <span data-i18n="exploreMap">Explore Map</span>
+
+            <div>
+                <button id="zoomIn" title="Zoom In">＋</button>
+                <button id="zoomOut" title="Zoom Out">−</button>
+                <button id="resetZoom" title="Reset Zoom">⟲</button>
+            </div>
+        </div>
+
+        <div class="map-canvas" id="mapCanvas">
+            <p>Select a floor to explore the map.</p>
+        </div>
+
+        <div class="map-instructions"
+         id="mapInstructions"
+           data-i18n="selectFloor">
+            Select a destination and find a route to see it here.
+        </div>
+
+    </div>
+</section>
+
+<!-- FLOOR DIRECTORY -->
+<section class="departments" id="departments">
+
+    <div class="section-heading">
+
+        <span class="tag" data-i18n="hospitalDirectory">
+            HOSPITAL DIRECTORY
+        </span>
+
+        <h2 data-i18n="exploreFloors">
+            Explore Hospital Floors
+        </h2>
+
+        <p data-i18n="floorDescription">
+            Know what is available on each floor.
+        </p>
+
+    </div>
+
+    <div class="floor-grid">
+
+        <div class="floor-card" data-floor="G">
+            <span>G</span>
+            <h3 data-i18n="groundTitle">Ground Floor</h3>
+            <p data-i18n="groundDescription">
+                Reception, Emergency, Pharmacy and Billing.
+            </p>
+        </div>
+
+        <div class="floor-card" data-floor="F1">
+            <span>01</span>
+            <h3 data-i18n="firstTitle">First Floor</h3>
+            <p data-i18n="firstDescription">
+                Cardiology, Neurology and OPD.
+            </p>
+        </div>
+
+        <div class="floor-card" data-floor="F2">
+            <span>02</span>
+            <h3 data-i18n="secondTitle">Second Floor</h3>
+            <p data-i18n="secondDescription">
+                Radiology, X-Ray, MRI and Pathology.
+            </p>
+        </div>
+
+        <div class="floor-card" data-floor="F3">
+            <span>03</span>
+            <h3 data-i18n="thirdTitle">Third Floor</h3>
+            <p data-i18n="thirdDescription">
+                ICU, General Ward, Private Rooms and OT.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2 data-i18n="aboutTitle">
+        Healthcare Navigation Made Simple.
+    </h2>
+
+    <p data-i18n="aboutDescription">
+        NAVIGO is a smart hospital navigation platform
+        designed to help visitors locate departments
+        and navigate hospital facilities with ease.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="logo">✚ NAVIGO</div>
+
+    <p data-i18n="footerTagline">
+        Smart Navigation. Better Hospital Experience.
+    </p>
+
+    <small data-i18n="footerCopyright">
+        Demonstration Project | Aarogya Multispeciality Hospital
+    </small>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
